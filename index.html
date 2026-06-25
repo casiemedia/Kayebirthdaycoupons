@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mom 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #fff8f0;
+    font-family: 'Lato', sans-serif;
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+    background-image: radial-gradient(circle, #f0e8e0 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .page-title {
+    text-align: center;
+    padding: 44px 20px 36px;
+  }
+
+  .page-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    background: linear-gradient(90deg, #e8736e, #f0915a, #e8bc45, #85c06a, #52c4a0, #6b8df0, #a466c0, #e07aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+
+  .page-title p {
+    color: #9a8888;
+    font-size: 0.95rem;
+    margin-top: 10px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  .title-rule {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(to right, #e8736e, #f0915a, #e8bc45, #85c06a, #52c4a0, #6b8df0, #a466c0, #e07aaa);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── Grid ── */
+  .coupon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+  }
+
+  /* ── Card ── */
+  .coupon {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 2px solid var(--c);
+  }
+
+  .coupon:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+  }
+
+  /* ── Header ── */
+  .coupon-header {
+    padding: 20px 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--c);
+  }
+
+  .coupon-emoji {
+    font-size: 2.4rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .coupon-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 3px;
+  }
+
+  .coupon-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  /* ── Divider ── */
+  .coupon-divider {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 8px;
+    margin: 14px 0 10px;
+    color: var(--c);
+  }
+
+  .coupon-divider::before,
+  .coupon-divider::after {
+    content: '';
+    flex: 1;
+    border-top: 1.5px dashed var(--c);
+    opacity: 0.35;
+  }
+
+  .coupon-divider-icon {
+    font-size: 0.72rem;
+    opacity: 0.6;
+  }
+
+  /* ── Body ── */
+  .coupon-desc {
+    padding: 0 20px 18px;
+    color: #5a5a5a;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .condition {
+    display: inline-block;
+    background: var(--pale);
+    border: 1px solid var(--c);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--c);
+    letter-spacing: 0.3px;
+    margin-top: 8px;
+  }
+
+  /* ── Footer ── */
+  .coupon-footer {
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1.5px dashed var(--c);
+    background: var(--pale);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--c);
+  }
+
+  .no-expire {
+    opacity: 0.55;
+    font-size: 0.66rem;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .stamp {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.3;
+    color: var(--c);
+  }
+
+  /* ── Redeem button ── */
+  .redeem-btn {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 0 20px 16px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: var(--c);
+    color: white;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .redeem-btn:hover { opacity: 0.85; }
+
+  /* ── Redeemed state ── */
+  .coupon.redeemed {
+    opacity: 0.45;
+    filter: grayscale(0.6);
+    pointer-events: none;
+  }
+
+  .coupon.redeemed .redeem-btn {
+    background: #bbb;
+    cursor: not-allowed;
+  }
+
+  .coupon.redeemed .coupon-title::after {
+    content: ' ✓';
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+  }
+
+  /* ── Rainbow color themes ── */
+  /* 1 Red */
+  .t-red    { --c: #e8736e; --pale: #fff4f3; }
+  /* 2 Orange */
+  .t-orange { --c: #f0915a; --pale: #fff6f1; }
+  /* 3 Yellow */
+  .t-yellow { --c: #e8bc45; --pale: #fffcee; }
+  /* 4 Yellow-Green */
+  .t-ygreen { --c: #85c06a; --pale: #f4fbf0; }
+  /* 5 Green */
+  .t-green  { --c: #52c4a0; --pale: #f0fbf7; }
+  /* 6 Teal */
+  .t-teal   { --c: #2ab8c4; --pale: #eefbfc; }
+  /* 7 Blue */
+  .t-blue   { --c: #6b8df0; --pale: #f0f3ff; }
+  /* 8 Indigo */
+  .t-indigo { --c: #7b6fd4; --pale: #f2f0ff; }
+  /* 9 Violet */
+  .t-violet { --c: #a466c0; --pale: #f8f0fc; }
+  /* 10 Pink */
+  .t-pink   { --c: #e07aaa; --pale: #fff2f8; }
+  /* 11 Rose */
+  .t-rose   { --c: #e07090; --pale: #fff2f5; }
+  /* 12 Magenta */
+  .t-magenta{ --c: #c468a8; --pale: #fdf0fa; }
+
+  /* ── Page footer ── */
+  footer {
+    text-align: center;
+    padding-bottom: 40px;
+    font-size: 0.68rem;
+    color: #bbb;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 500px) {
+    .coupon-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>Happy Birthday Mom 🎂</h1>
+  <p>A little book of love, from your daughters.</p>
+  <div class="title-rule"></div>
+</div>
+
+<div class="coupon-grid">
+
+  <!-- 1. At Home Massage — Red -->
+  <div class="coupon t-red" id="coupon-0">
+    <div class="coupon-header">
+      <div class="coupon-emoji">💆‍♀️</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">At Home Massage</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      It's time to relax. You get a massage from us, no appointment needed.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(0)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 2. Movie Night — Orange -->
+  <div class="coupon t-orange" id="coupon-1">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🍿</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Movie of Your Choice</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      We'll take care of the snacks while you enjoy a movie of your choice.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(1)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 3. Ice Cream — Yellow -->
+  <div class="coupon t-yellow" id="coupon-2">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🍦</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Ice Cream Treat</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Let's go out and enjoy some ice cream. Choose as many flavors as you want, and don't worry, the treats are on us.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(2)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 4. Car Wash — Yellow-Green -->
+  <div class="coupon t-ygreen" id="coupon-3">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🚗</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Car Wash</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Give us the keys, and we'll give the car a fresh new look. You can relax while we do the work.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(3)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 5. Breakfast in Bed — Green -->
+  <div class="coupon t-green" id="coupon-4">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🥞</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Breakfast in Bed</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Sleep in while we bring breakfast to your bed. Enjoy a delicious meal without having to lift a finger.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(4)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 6. Homemade Meal — Teal -->
+  <div class="coupon t-teal" id="coupon-5">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🌮</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Homemade Meal</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Take the day off from cooking and let us make a meal just for you.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(5)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 7. Karaoke Night — Blue -->
+  <div class="coupon t-blue" id="coupon-6">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🎤</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">At Home Karaoke Night</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Get ready for a night filled with music. You get to choose the songs all night long, and we'll make great memories together.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(6)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 8. Dishes — Indigo -->
+  <div class="coupon t-indigo" id="coupon-7">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🧽</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">All Dishes Done</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Leave every dish in the kitchen to us, including all the pots and pans. For one whole day, you won't have to worry about touching the sink.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(7)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 9. Game Night — Violet -->
+  <div class="coupon t-violet" id="coupon-8">
+    <div class="coupon-header">
+      <div class="coupon-emoji">👾</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Game Night</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Choose your favorite game, and we'll spend the evening playing together, no matter how many times you want to play Rummikub.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(8)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 10. bath and body works -->
+  <div class="coupon t-pink" id="coupon-9">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🕯️</div>
+      <div>
+        <div class="coupon-label">Bath & Body Works</div>
+        <div class="coupon-title">Candle of Your Choice</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Straight from your wishlist. Pick any candle you'd like, and we've got it covered.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(9)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 11. Shopping — Rose -->
+  <div class="coupon t-rose" id="coupon-10">
+    <div class="coupon-header">
+      <div class="coupon-emoji">🛍️</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Shopping Trip</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Let's go shopping and find something special for you. Pick out a new piece of clothing you love, and we'll cover the cost.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(10)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+  <!-- 12. Nails — Magenta -->
+  <div class="coupon t-magenta" id="coupon-11">
+    <div class="coupon-header">
+      <div class="coupon-emoji">💅</div>
+      <div>
+        <div class="coupon-label">One Free</div>
+        <div class="coupon-title">Nails Done by Us</div>
+      </div>
+    </div>
+    <div class="coupon-divider"><span class="coupon-divider-icon">✦</span></div>
+    <div class="coupon-desc">
+      Sit back, relax, and let us give you a mini at-home nail treatment. We'll do our best to make your nails look beautiful, just the way you like them.
+      <br><span class="condition">🎀 From your daughters</span>
+    </div>
+    <button class="redeem-btn" onclick="redeem(11)">Tap to Redeem 🎉</button>
+    <div class="coupon-footer">
+      <span>VALID ANYTIME</span>
+      <span class="no-expire">never expires</span>
+      <div class="stamp">USE ME</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Made with love &nbsp;·&nbsp; Never expires &nbsp;·&nbsp; Redeemable anytime</footer>
+
+<script>
+  const PHONE = '2975624402';
+  const TITLES = [
+    'At Home Massage 💆‍♀️',
+    'Movie of Your Choice 🍿',
+    'Ice Cream Treat 🍦',
+    'Car Wash 🚗',
+    'Breakfast in Bed 🥞',
+    'Homemade Meal 🌮',
+    'At Home Karaoke Night 🎤',
+    'All Dishes Done 🧽',
+    'Game Night 👾',
+    'All the Laundry 🧺',
+    'Shopping Trip 🛍️',
+    'Nails Done by Us 💅'
+  ];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    for (let i = 0; i < TITLES.length; i++) {
+      if (localStorage.getItem('bday_coupon_' + i) === 'redeemed') {
+        markRedeemed(i, false);
+      }
+    }
+  });
+
+  function markRedeemed(index, openWA) {
+    const coupon = document.getElementById('coupon-' + index);
+    if (!coupon) return;
+    coupon.classList.add('redeemed');
+    const btn = coupon.querySelector('.redeem-btn');
+    if (btn) btn.textContent = 'Redeemed ✓';
+    if (openWA) {
+      const msg = encodeURIComponent('Hi! I want to redeem my birthday coupon: ' + TITLES[index] + ' 🎉');
+      window.open('https://wa.me/' + PHONE + '?text=' + msg, '_blank');
+    }
+  }
+
+  function redeem(index) {
+    if (localStorage.getItem('bday_coupon_' + index) === 'redeemed') return;
+    localStorage.setItem('bday_coupon_' + index, 'redeemed');
+    markRedeemed(index, true);
+  }
+</script>
+
+</body>
+</html>
